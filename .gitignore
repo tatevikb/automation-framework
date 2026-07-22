@@ -1,0 +1,9 @@
+.idea/
+*.iml
+target/
+.m2/
+allure-results/
+allure-report/
+surefire-reports/
+*.log
+.DS_Store
