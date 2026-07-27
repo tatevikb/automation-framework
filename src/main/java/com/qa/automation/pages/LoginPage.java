@@ -4,7 +4,6 @@ import com.qa.automation.config.Configurations;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-@SuppressWarnings("unused")
 public class LoginPage extends BasePage {
     @FindBy(css = "[data-testid='username-input']")
     private WebElement usernameInput;

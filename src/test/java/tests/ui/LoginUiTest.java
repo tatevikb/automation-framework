@@ -1,5 +1,6 @@
 package tests.ui;
 
+import com.qa.automation.annotations.LoginAs;
 import com.qa.automation.constants.ExpectedMessages;
 import com.qa.automation.pages.LoginPage;
 import com.qa.automation.pages.ProductsPage;
@@ -35,7 +36,8 @@ public class LoginUiTest extends BaseUiTest {
                 .waitUntilLoaded()
                 .search("hoodie");
 
-        assertThat(productsPage.productCount()).isEqualTo(1);
+        //assertThat(productsPage.productCount()).isEqualTo(1);
+        assertThat(productsPage.productCount()).isEqualTo(999);
     }
 
     @Test
@@ -48,5 +50,14 @@ public class LoginUiTest extends BaseUiTest {
                 .errorMessage();
 
         assertThat(errorMessage).isEqualTo(ExpectedMessages.INVALID_USERNAME_OR_PASSWORD);
+    }
+
+    @Test
+    @LoginAs(username = "standard_user", password = "password123")
+    public void specificUserCanSearchProducts() {
+        ProductsPage productsPage = productsPage()
+                .search("hoodie");
+
+        assertThat(productsPage.productCount()).isEqualTo(1);
     }
 }

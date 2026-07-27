@@ -6,7 +6,6 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
-@SuppressWarnings({"unused", "MismatchedQueryAndUpdateOfCollection"})
 public class ProductsPage extends BasePage {
     private static final By PRODUCT_CARD = By.cssSelector("[data-testid='product-card']");
 

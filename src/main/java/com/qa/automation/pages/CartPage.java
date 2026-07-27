@@ -5,7 +5,6 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
-@SuppressWarnings({"unused", "MismatchedQueryAndUpdateOfCollection"})
 public class CartPage extends BasePage {
     @FindBy(css = "[data-testid='cart-item']")
     private List<WebElement> cartItems;

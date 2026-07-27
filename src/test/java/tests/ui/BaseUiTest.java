@@ -7,12 +7,21 @@ import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
+import com.qa.automation.annotations.LoginAs;
+import com.qa.automation.pages.LoginPage;
+import com.qa.automation.pages.ProductsPage;
+
+import java.lang.reflect.Method;
+import java.util.Optional;
+
 public abstract class BaseUiTest {
+    private ProductsPage productsPage;
 
     @BeforeMethod(alwaysRun = true)
-    public void setUp() {
+    public void setUp(Method method) {
         startBrowser();
         cleanBrowserState();
+        loginIfRequired(method);
         beforeUiTest();
     }
 
@@ -46,5 +55,26 @@ public abstract class BaseUiTest {
 
     private void closeBrowser() {
         DriverManager.quitDriver();
+    }
+
+    protected ProductsPage productsPage() {
+        return productsPage;
+    }
+
+    private void loginIfRequired(Method method) {
+        loginAnnotation(method).ifPresent(loginAs ->
+                productsPage = new LoginPage()
+                        .open()
+                        .loginAs(loginAs.username(), loginAs.password())
+                        .waitUntilLoaded()
+        );
+    }
+
+    private Optional<LoginAs> loginAnnotation(Method method) {
+        LoginAs annotation = method.getAnnotation(LoginAs.class);
+        if (annotation != null) {
+            return Optional.of(annotation);
+        }
+        return Optional.ofNullable(method.getDeclaringClass().getAnnotation(LoginAs.class));
     }
 }

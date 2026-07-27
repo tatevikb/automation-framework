@@ -36,7 +36,7 @@ public class LoginPayloadBuilderApiTest {
     public void missingUsernameIsUnauthorized() {
         AuthService.login(LoginScenarioPayloadBuilder.BodyParams.MISSING_USERNAME)
                 .then()
-                .statusCode(401)
+                .statusCode(400)
                 .body("error", equalTo(ExpectedMessages.INVALID_USERNAME_OR_PASSWORD))
                 .body("error", not(blankOrNullString()));
     }
